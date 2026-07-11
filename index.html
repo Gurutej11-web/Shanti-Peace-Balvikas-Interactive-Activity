@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanti — The Path of Peace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F2942;
+    --ink-soft:#4A5578;
+    --gold:#E0A85C;
+    --gold-deep:#B8823C;
+    --lavender:#C9BFE8;
+    --lavender-deep:#6E5FA8;
+    --sage:#8FA998;
+    --sage-deep:#4E6B58;
+    --bg:#FBF6EB;
+    --card:#FFFFFF;
+    --hair:#E7DFCB;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Nunito','Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:32px 16px 60px;
+  }
+  .app{
+    width:100%;
+    max-width:760px;
+  }
+  header.top{
+    text-align:center;
+    margin-bottom:18px;
+  }
+  .lotus-wrap{
+    display:flex;
+    justify-content:center;
+    margin-bottom:6px;
+  }
+  .eyebrow{
+    font-family:'Fraunces',serif;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--lavender-deep);
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  h1.title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:34px;
+    margin:4px 0 6px;
+    color:var(--ink);
+  }
+  .subtitle{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+  }
+  .dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:22px;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--hair);
+    transition:all .25s ease;
+  }
+  .dot.done{background:var(--sage);}
+  .dot.active{background:var(--gold);width:22px;border-radius:5px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--hair);
+    border-radius:18px;
+    padding:30px 28px;
+    box-shadow:0 6px 24px rgba(31,41,66,0.06);
+    min-height:340px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card-body{flex:1;}
+  h2.slide-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:23px;
+    margin:0 0 6px;
+  }
+  .section-label{
+    font-family:'Fraunces',serif;
+    font-size:13px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  p{line-height:1.55;color:var(--ink-soft);}
+  .pills{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin:18px 0;
+  }
+  .pill{
+    background:var(--lavender);
+    color:var(--ink);
+    font-weight:700;
+    font-size:13px;
+    padding:7px 14px;
+    border-radius:999px;
+  }
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:26px;
+  }
+  button{
+    font-family:'Nunito',sans-serif;
+    font-weight:800;
+    font-size:15px;
+    border:none;
+    border-radius:12px;
+    padding:12px 22px;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  button:active{transform:scale(0.97);}
+  .btn-primary{
+    background:var(--gold-deep);
+    color:#fff;
+  }
+  .btn-primary:hover{background:var(--gold);}
+  .btn-secondary{
+    background:transparent;
+    color:var(--ink-soft);
+    border:1px solid var(--hair);
+  }
+  .btn-secondary:hover{border-color:var(--ink-soft);}
+  .btn-secondary:disabled{opacity:.35;cursor:not-allowed;}
+  /* Game 1: Would You Rather */
+  .wyr-options{
+    display:flex;
+    gap:14px;
+    margin-top:14px;
+  }
+  .wyr-btn{
+    flex:1;
+    background:var(--bg);
+    border:2px solid var(--hair);
+    border-radius:14px;
+    padding:20px 16px;
+    font-weight:700;
+    font-size:16px;
+    color:var(--ink);
+    text-align:center;
+    line-height:1.35;
+  }
+  .wyr-btn:hover{border-color:var(--lavender-deep);}
+  .wyr-btn.selected{
+    border-color:var(--gold-deep);
+    background:#FCF0DC;
+  }
+  .explain-box{
+    margin-top:18px;
+    background:#F5F0FA;
+    border-left:4px solid var(--lavender-deep);
+    border-radius:8px;
+    padding:14px 16px;
+    font-size:14.5px;
+    color:var(--ink);
+    display:none;
+  }
+  .explain-box.show{display:block;}
+  .value-tag{
+    font-weight:800;
+    color:var(--lavender-deep);
+  }
+  /* Game 2: Unscramble */
+  .scramble{
+    font-family:'Fraunces',serif;
+    font-size:44px;
+    letter-spacing:.15em;
+    color:var(--gold-deep);
+    text-align:center;
+    margin:14px 0 6px;
+    font-weight:600;
+  }
+  .hint{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:14px;
+    margin-bottom:18px;
+  }
+  .guess-row{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+  }
+  .guess-row input{
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:18px;
+    text-transform:uppercase;
+    padding:10px 14px;
+    border-radius:10px;
+    border:2px solid var(--hair);
+    width:220px;
+    text-align:center;
+    letter-spacing:.08em;
+  }
+  .guess-row input:focus{outline:none;border-color:var(--lavender-deep);}
+  .feedback{
+    text-align:center;
+    margin-top:16px;
+    font-weight:800;
+    font-size:15px;
+    min-height:22px;
+  }
+  .feedback.good{color:var(--sage-deep);}
+  .feedback.bad{color:var(--gold-deep);}
+  /* Game 3: Matching */
+  .match-grid{
+    display:flex;
+    gap:16px;
+    margin-top:10px;
+  }
+  .match-col{flex:1;display:flex;flex-direction:column;gap:10px;}
+  .match-card{
+    background:var(--bg);
+    border:2px solid var(--hair);
+    border-radius:12px;
+    padding:12px 14px;
+    font-weight:700;
+    font-size:13.5px;
+    text-align:center;
+    cursor:pointer;
+    line-height:1.3;
+    transition:transform .1s;
+  }
+  .match-card:hover{border-color:var(--lavender-deep);}
+  .match-card.picked{border-color:var(--gold-deep);background:#FCF0DC;}
+  .match-card.correct{
+    border-color:var(--sage-deep);
+    background:#E7F0EA;
+    color:var(--sage-deep);
+    cursor:default;
+    pointer-events:none;
+  }
+  .match-card.shake{
+    animation:shake .3s ease;
+    outline:2px solid #c94b4b;
+    outline-offset:1px;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-3px);}
+    40%{transform:translateX(3px);}
+    60%{transform:translateX(-2px);}
+    80%{transform:translateX(2px);}
+  }
+  .match-counter{
+    text-align:center;
+    margin-top:16px;
+    font-weight:700;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+  /* Game 4: Sudoku */
+  .sudoku-wrap{display:flex;flex-direction:column;align-items:center;}
+  .sudoku-grid{
+    display:grid;
+    grid-template-columns:repeat(6,56px);
+    grid-template-rows:repeat(6,56px);
+    gap:2px;
+    background:var(--hair);
+    padding:3px;
+    border-radius:10px;
+    margin:10px 0;
+  }
+  .sudoku-cell{
+    background:var(--card);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    border-radius:3px;
+  }
+  .sudoku-cell.box-right{margin-right:4px;}
+  .sudoku-cell.box-bottom{margin-bottom:4px;}
+  .sudoku-cell.locked{background:#F1ECE0;cursor:default;}
+  .sudoku-cell.selected{outline:3px solid var(--gold-deep);outline-offset:-3px;}
+  .sudoku-cell.dup{animation:pulseRed .5s ease 2;}
+  @keyframes pulseRed{
+    0%,100%{background:var(--card);}
+    50%{background:#F6D3D3;}
+  }
+  .sudoku-cell svg{width:32px;height:32px;}
+  .sudoku-cell.locked svg{opacity:.45;}
+  .palette{
+    display:flex;gap:10px;margin-top:6px;
+  }
+  .palette-btn{
+    width:50px;height:50px;
+    border-radius:10px;
+    border:2px solid var(--hair);
+    background:var(--card);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+  }
+  .palette-btn:hover{border-color:var(--lavender-deep);}
+  .palette-btn svg{width:28px;height:28px;}
+  .sudoku-msg{
+    text-align:center;
+    margin-top:14px;
+    font-weight:800;
+    min-height:22px;
+  }
+  .sudoku-msg.good{color:var(--sage-deep);}
+  .sudoku-msg.bad{color:#c94b4b;}
+  .sudoku-actions{display:flex;gap:12px;margin-top:14px;}
+  .link-btn{
+    background:none;border:none;
+    color:var(--lavender-deep);
+    font-weight:700;
+    text-decoration:underline;
+    cursor:pointer;
+    font-size:13.5px;
+    padding:6px;
+  }
+  /* Game 5: Sort */
+  .sort-counter{
+    text-align:center;
+    color:var(--ink-soft);
+    font-weight:700;
+    font-size:13.5px;
+    margin-bottom:6px;
+  }
+  .sort-card{
+    background:var(--bg);
+    border:2px solid var(--hair);
+    border-radius:14px;
+    padding:26px 20px;
+    text-align:center;
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:500;
+    color:var(--ink);
+    margin:14px 0 18px;
+  }
+  .baskets{
+    display:flex;
+    gap:16px;
+  }
+  .basket{
+    flex:1;
+    border:2px dashed var(--hair);
+    border-radius:14px;
+    padding:18px;
+    text-align:center;
+    font-weight:800;
+    cursor:pointer;
+    font-family:'Fraunces',serif;
+    font-size:16px;
+    color:var(--ink-soft);
+  }
+  .basket:hover{border-color:var(--lavender-deep);color:var(--ink);}
+  .basket.flash-good{background:#E7F0EA;border-color:var(--sage-deep);color:var(--sage-deep);}
+  .basket.flash-bad{background:#F6D3D3;border-color:#c94b4b;color:#a83c3c;}
+  .basket:disabled, .basket.disabled{pointer-events:none;}
+  .sort-note{
+    margin-top:14px;
+    background:#F5F0FA;
+    border-left:4px solid var(--lavender-deep);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:14px;
+    display:none;
+  }
+  .sort-note.show{display:block;}
+  .sort-next-row{display:flex;justify-content:center;margin-top:16px;}
+  /* Closing */
+  .closing-verse{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:17px;
+    color:var(--ink);
+    line-height:1.7;
+    text-align:center;
+    margin:18px 0;
+  }
+  .recap{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:14px;
+    margin-bottom:8px;
+  }
+  .center-btn-row{display:flex;justify-content:center;margin-top:20px;}
+  @media (max-width:560px){
+    .wyr-options{flex-direction:column;}
+    .match-grid{gap:8px;}
+    .sudoku-grid{grid-template-columns:repeat(6,44px);grid-template-rows:repeat(6,44px);}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="lotus-wrap">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="23" cy="15" rx="7" ry="12" fill="#C9BFE8"/>
+        <ellipse cx="23" cy="31" rx="7" ry="12" fill="#C9BFE8"/>
+        <ellipse cx="9" cy="23" rx="12" ry="7" fill="#C9BFE8"/>
+        <ellipse cx="37" cy="23" rx="12" ry="7" fill="#C9BFE8"/>
+        <circle cx="23" cy="23" r="6" fill="#E0A85C"/>
+      </svg>
+    </div>
+    <div class="eyebrow">Balvikas · Human Value</div>
+    <h1 class="title">Shanti — The Path of Peace</h1>
+    <p class="subtitle">Five activities exploring peace, calm, and inner steadiness</p>
+    <div class="dots" id="dots"></div>
+  </header>
+  <div class="card" id="card"></div>
+</div>
+
+<script>
+const ICONS = {
+  lotus: `<svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="23" cy="15" rx="7" ry="12" fill="#C9BFE8"/><ellipse cx="23" cy="31" rx="7" ry="12" fill="#C9BFE8"/><ellipse cx="9" cy="23" rx="12" ry="7" fill="#C9BFE8"/><ellipse cx="37" cy="23" rx="12" ry="7" fill="#C9BFE8"/><circle cx="23" cy="23" r="6" fill="#E0A85C"/></svg>`,
+  sun: `<svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="23" cy="23" r="9" fill="#E0A85C"/><g stroke="#B8823C" stroke-width="3" stroke-linecap="round"><line x1="23" y1="2" x2="23" y2="9"/><line x1="23" y1="37" x2="23" y2="44"/><line x1="2" y1="23" x2="9" y2="23"/><line x1="37" y1="23" x2="44" y2="23"/><line x1="8" y1="8" x2="13" y2="13"/><line x1="33" y1="33" x2="38" y2="38"/><line x1="38" y1="8" x2="33" y2="13"/><line x1="13" y1="33" x2="8" y2="38"/></g></svg>`,
+  feather: `<svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 4C14 10 10 20 10 30c0 6 4 10 4 10s2-8 6-13c-3 2-5 5-5 5 1-9 5-16 12-21-4 1-8 4-10 7 2-6 5-10 6-14z" fill="#8FA998"/><line x1="14" y1="40" x2="26" y2="12" stroke="#4E6B58" stroke-width="2"/></svg>`,
+  flame: `<svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 4c4 8-3 10-3 16 0 3 2 5 2 5s-6-1-6-8c-3 4-4 8-4 12 0 8 6 13 11 13s11-5 11-13c0-9-6-13-6-13s2 4 0 8c-1-3-1-6-3-10-1-4-2-8-2-10z" fill="#E0A85C"/></svg>`,
+  wave: `<svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18c4-5 8-5 12 0s8 5 12 0 8-5 12 0" stroke="#6E5FA8" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M4 28c4-5 8-5 12 0s8 5 12 0 8-5 12 0" stroke="#C9BFE8" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
+  leaf: `<svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 38C6 22 16 8 38 8c2 22-12 32-30 30z" fill="#8FA998"/><path d="M10 36C16 24 24 16 36 10" stroke="#4E6B58" stroke-width="2" fill="none"/></svg>`
+};
+
+let idx = 0;
+const slides = [];
+slides.push({type:'intro'});
+const wyr = [
+  {q:"Would you rather...", a:"Sit in silence to calm your own mind", b:"Talk it out with someone you trust",
+    aText:"Working through a hard feeling on your own, in stillness, builds <span class='value-tag'>Inner Silence</span> — a quiet strength that doesn't need anyone else in the room.",
+    bText:"Opening up to someone you trust builds <span class='value-tag'>Understanding</span> — peace found through connection instead of solitude."},
+  {q:"Would you rather...", a:"Take your time and stay steady", b:"Push through quickly with full effort",
+    aText:"Staying steady, even when it's slow, is the practice of <span class='value-tag'>Endurance</span> — peace that comes from patience.",
+    bText:"Giving full effort in a focused push is the practice of <span class='value-tag'>Discipline</span> — peace that comes from commitment."},
+  {q:"Would you rather...", a:"Accept an outcome exactly as it is", b:"Keep working to make it better",
+    aText:"Accepting things as they are, without struggle, is <span class='value-tag'>Satisfaction</span> — a peaceful kind of letting go.",
+    bText:"Continuing to try, with steady belief in yourself, is <span class='value-tag'>Self-confidence</span> — peace that comes from trusting your own effort."},
+  {q:"Would you rather...", a:"Stay humble and let your work speak for itself", b:"Speak up confidently about what you did",
+    aText:"Letting your work speak quietly, without needing praise, is <span class='value-tag'>Humility</span>.",
+    bText:"Owning your effort and saying so clearly is <span class='value-tag'>Dignity</span> — standing tall in who you are."},
+  {q:"Would you rather...", a:"Focus deeply on one thing at a time", b:"Stay calm while juggling many things at once",
+    aText:"Giving your full attention to one thing is <span class='value-tag'>Concentration</span>.",
+    bText:"Staying unruffled while handling many things is <span class='value-tag'>Calm</span> — peace that holds steady under pressure."},
+  {q:"Would you rather...", a:"Pause and control your reaction", b:"Express your feelings honestly in the moment",
+    aText:"Pausing before reacting is <span class='value-tag'>Self-control</span> — choosing your response instead of reacting on impulse.",
+    bText:"Naming your feelings honestly as they happen is <span class='value-tag'>Self-acceptance</span> — peace that comes from not hiding what's true."}
+];
+wyr.forEach(w=>slides.push({type:'wyr', ...w}));
+
+const scrambleWords = ["CALM","FOCUS","HAPPY","HUMBLE","SILENCE","CONTROL"];
+const hints = {
+  CALM:"A peaceful, quiet state of mind.",
+  FOCUS:"Giving your full attention to one thing.",
+  HAPPY:"A feeling of joy and contentment.",
+  HUMBLE:"Not boastful or proud.",
+  SILENCE:"The absence of sound — stillness within.",
+  CONTROL:"Managing your reactions and emotions."
+};
+scrambleWords.forEach(w=>slides.push({type:'scramble', word:w}));
+
+const matchPairs = [
+  {action:"Taking 3 deep breaths before reacting", value:"Calm"},
+  {action:"Saying sorry first", value:"Humility"},
+  {action:"Finishing homework before playing", value:"Discipline"},
+  {action:"Sitting quietly during meditation", value:"Inner Silence"},
+  {action:"Listening without interrupting", value:"Understanding"},
+  {action:"Waiting your turn patiently", value:"Endurance"}
+];
+slides.push({type:'match'});
+
+slides.push({type:'sudoku'});
+
+const sortCards = [
+  {text:"Sharing your snack without being asked", peaceful:true},
+  {text:"Yelling to get the last word in", peaceful:false, note:"Raising your voice to 'win' an argument disturbs peace for everyone nearby, even if you feel right."},
+  {text:"Helping a friend pick up dropped books", peaceful:true},
+  {text:"Rolling your eyes at someone's mistake", peaceful:false, note:"A small gesture of mockery can still hurt — real peace includes kindness in small moments too."},
+  {text:"Taking a deep breath before responding", peaceful:true},
+  {text:"Sitting quietly and listening to a friend", peaceful:true},
+  {text:"Slamming a door when upset", peaceful:false, note:"Letting frustration control your actions — even quietly destructive ones — is the opposite of inner calm."},
+  {text:"Saying 'let's figure this out together'", peaceful:true}
+];
+slides.push({type:'sort'});
+
+slides.push({type:'closing'});
+
+function render(){
+  renderDots();
+  const card = document.getElementById('card');
+  card.innerHTML = '';
+  const s = slides[idx];
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  card.appendChild(body);
+
+  if(s.type==='intro') renderIntro(body);
+  else if(s.type==='wyr') renderWyr(body, s);
+  else if(s.type==='scramble') renderScramble(body, s);
+  else if(s.type==='match') renderMatch(body);
+  else if(s.type==='sudoku') renderSudoku(body);
+  else if(s.type==='sort') renderSort(body);
+  else if(s.type==='closing') renderClosing(body);
+
+  if(s.type!=='intro' && s.type!=='closing'){
+    const nav = document.createElement('div');
+    nav.className = 'nav-row';
+    const back = document.createElement('button');
+    back.className = 'btn-secondary';
+    back.textContent = '← Back';
+    back.onclick = ()=>{ idx--; render(); };
+    const next = document.createElement('button');
+    next.className = 'btn-primary';
+    next.textContent = 'Next →';
+    next.onclick = ()=>{ idx++; render(); };
+    nav.appendChild(back);
+    nav.appendChild(next);
+    card.appendChild(nav);
+  }
+}
+
+function renderDots(){
+  const dots = document.getElementById('dots');
+  dots.innerHTML = '';
+  slides.forEach((s,i)=>{
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===idx?' active':(i<idx?' done':''));
+    dots.appendChild(d);
+  });
+}
+
+function renderIntro(body){
+  body.innerHTML = `
+    <div class="section-label">Welcome</div>
+    <h2 class="slide-title">What is Shanti?</h2>
+    <p>Peace is "love in thought." It means staying calm and steady inside, no matter what is happening around you. Today we'll explore Shanti through five activities together.</p>
+    <div class="pills">
+      ${["Calm","Concentration","Dignity","Discipline","Endurance","Focus","Happiness","Humility","Inner silence","Satisfaction","Self-acceptance","Self-confidence","Self-control","Understanding"].map(p=>`<span class="pill">${p}</span>`).join('')}
+    </div>
+  `;
+  const row = document.createElement('div');
+  row.className = 'center-btn-row';
+  const begin = document.createElement('button');
+  begin.className = 'btn-primary';
+  begin.textContent = 'Begin';
+  begin.onclick = ()=>{ idx++; render(); };
+  row.appendChild(begin);
+  body.appendChild(row);
+}
+
+function renderWyr(body, s){
+  body.innerHTML = `
+    <div class="section-label">Would You Rather</div>
+    <h2 class="slide-title">${s.q}</h2>
+    <div class="wyr-options">
+      <div class="wyr-btn" data-opt="a">${s.a}</div>
+      <div class="wyr-btn" data-opt="b">${s.b}</div>
+    </div>
+    <div class="explain-box" id="explainBox"></div>
+  `;
+  const explainBox = body.querySelector('#explainBox');
+  body.querySelectorAll('.wyr-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      body.querySelectorAll('.wyr-btn').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      explainBox.innerHTML = btn.dataset.opt==='a' ? s.aText : s.bText;
+      explainBox.classList.add('show');
+    };
+  });
+}
+
+function shuffleLetters(word){
+  let arr = word.split('');
+  let scrambled;
+  do{
+    for(let i=arr.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+    scrambled = arr.join('');
+  } while(scrambled===word);
+  return scrambled;
+}
+
+function renderScramble(body, s){
+  const scrambled = shuffleLetters(s.word);
+  body.innerHTML = `
+    <div class="section-label">Word Unscramble</div>
+    <h2 class="slide-title">Unscramble the word</h2>
+    <div class="scramble">${scrambled.split('').join(' ')}</div>
+    <div class="hint">Hint: ${hints[s.word]}</div>
+    <div class="guess-row">
+      <input type="text" id="guessInput" maxlength="12" autocomplete="off" placeholder="Type your answer">
+      <button class="btn-primary" id="checkBtn">Check</button>
+    </div>
+    <div class="feedback" id="fb"></div>
+  `;
+  const input = body.querySelector('#guessInput');
+  const check = ()=>{
+    const val = input.value.trim().toUpperCase();
+    const fb = document.getElementById('fb');
+    if(val===s.word){
+      fb.textContent = "That's it!";
+      fb.className = 'feedback good';
+    } else {
+      fb.textContent = "Not quite — try again";
+      fb.className = 'feedback bad';
+    }
+  };
+  body.querySelector('#checkBtn').onclick = check;
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter') check(); });
+}
+
+function renderMatch(body){
+  const actions = matchPairs.map((p,i)=>({...p, id:i}));
+  const values = [...matchPairs].map((p,i)=>({value:p.value, id:i}));
+  for(let i=values.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [values[i],values[j]]=[values[j],values[i]];
+  }
+  body.innerHTML = `
+    <div class="section-label">Matching Game</div>
+    <h2 class="slide-title">Match the action to the value</h2>
+    <div class="match-grid">
+      <div class="match-col" id="actionsCol"></div>
+      <div class="match-col" id="valuesCol"></div>
+    </div>
+    <div class="match-counter" id="matchCounter">0 of 6 matched</div>
+  `;
+  const actionsCol = body.querySelector('#actionsCol');
+  const valuesCol = body.querySelector('#valuesCol');
+  actions.forEach(a=>{
+    const el = document.createElement('div');
+    el.className = 'match-card';
+    el.textContent = a.action;
+    el.dataset.id = a.id;
+    el.dataset.side = 'action';
+    actionsCol.appendChild(el);
+  });
+  values.forEach(v=>{
+    const el = document.createElement('div');
+    el.className = 'match-card';
+    el.textContent = v.value;
+    el.dataset.id = v.id;
+    el.dataset.side = 'value';
+    valuesCol.appendChild(el);
+  });
+  let pickedAction = null, pickedValue = null;
+  let matchedCount = 0;
+  function checkPair(){
+    if(pickedAction && pickedValue){
+      if(pickedAction.dataset.id === pickedValue.dataset.id){
+        pickedAction.classList.remove('picked');
+        pickedValue.classList.remove('picked');
+        pickedAction.classList.add('correct');
+        pickedValue.classList.add('correct');
+        matchedCount++;
+        document.getElementById('matchCounter').textContent = `${matchedCount} of 6 matched`;
+      } else {
+        pickedAction.classList.add('shake');
+        pickedValue.classList.add('shake');
+        setTimeout(()=>{
+          pickedAction.classList.remove('shake','picked');
+          pickedValue.classList.remove('shake','picked');
+        }, 300);
+      }
+      pickedAction = null; pickedValue = null;
+    }
+  }
+  body.querySelectorAll('.match-card').forEach(card=>{
+    card.onclick = ()=>{
+      if(card.classList.contains('correct')) return;
+      if(card.dataset.side==='action'){
+        if(pickedAction) pickedAction.classList.remove('picked');
+        pickedAction = card;
+        card.classList.add('picked');
+      } else {
+        if(pickedValue) pickedValue.classList.remove('picked');
+        pickedValue = card;
+        card.classList.add('picked');
+      }
+      checkPair();
+    };
+  });
+}
+
+const SUDOKU_ICON_KEYS = ['lotus','sun','feather','flame','wave','leaf'];
+const sudokuBase = [
+  [1,2,3,4,5,6],
+  [4,5,6,1,2,3],
+  [2,3,1,5,6,4],
+  [5,6,4,2,3,1],
+  [3,1,2,6,4,5],
+  [6,4,5,3,1,2]
+];
+// Three valid 6x6 grids, built by rotating which icon each number maps to.
+const sudokuGrids = [0,2,4].map(rotate=>{
+  const order = SUDOKU_ICON_KEYS.slice(rotate).concat(SUDOKU_ICON_KEYS.slice(0,rotate));
+  return sudokuBase.map(row=>row.map(n=>order[n-1]));
+});
+const SUDOKU_BLANKS = 12;
+
+function renderSudoku(body){
+  const solution = sudokuGrids[Math.floor(Math.random()*sudokuGrids.length)].map(r=>[...r]);
+  const puzzle = solution.map(r=>[...r]);
+  const locked = solution.map(r=>r.map(()=>true));
+  let blanks = 0;
+  while(blanks < SUDOKU_BLANKS){
+    const r = Math.floor(Math.random()*6);
+    const c = Math.floor(Math.random()*6);
+    if(locked[r][c]){
+      locked[r][c] = false;
+      puzzle[r][c] = null;
+      blanks++;
+    }
+  }
+  body.innerHTML = `
+    <div class="section-label">Mini Peace Sudoku</div>
+    <h2 class="slide-title">Fill the 6×6 grid — no repeats in a row, column, or 2×3 box</h2>
+    <div class="sudoku-wrap">
+      <div class="sudoku-grid" id="sudokuGrid"></div>
+      <div class="palette" id="palette"></div>
+      <div class="sudoku-msg" id="sudokuMsg"></div>
+      <div class="sudoku-actions">
+        <button class="btn-primary" id="checkSudoku">Check</button>
+        <button class="link-btn" id="showSolution">Show solution</button>
+      </div>
+    </div>
+  `;
+  const grid = body.querySelector('#sudokuGrid');
+  let selected = null;
+  function draw(){
+    grid.innerHTML = '';
+    for(let r=0;r<6;r++){
+      for(let c=0;c<6;c++){
+        const cell = document.createElement('div');
+        cell.className = 'sudoku-cell' + (locked[r][c] ? ' locked' : '');
+        if((c+1)%3===0 && c!==5) cell.classList.add('box-right');
+        if((r+1)%2===0 && r!==5) cell.classList.add('box-bottom');
+        if(selected && selected[0]===r && selected[1]===c) cell.classList.add('selected');
+        if(puzzle[r][c]) cell.innerHTML = ICONS[puzzle[r][c]];
+        cell.onclick = ()=>{
+          if(locked[r][c]) return;
+          if(selected && selected[0]===r && selected[1]===c){
+            puzzle[r][c] = null;
+            selected = null;
+          } else {
+            selected = [r,c];
+          }
+          draw();
+        };
+        grid.appendChild(cell);
+      }
+    }
+  }
+  draw();
+  const palette = body.querySelector('#palette');
+  SUDOKU_ICON_KEYS.forEach(key=>{
+    const btn = document.createElement('div');
+    btn.className = 'palette-btn';
+    btn.innerHTML = ICONS[key];
+    btn.onclick = ()=>{
+      if(!selected) return;
+      puzzle[selected[0]][selected[1]] = key;
+      selected = null;
+      draw();
+    };
+    palette.appendChild(btn);
+  });
+  body.querySelector('#showSolution').onclick = ()=>{
+    for(let r=0;r<6;r++) for(let c=0;c<6;c++) puzzle[r][c] = solution[r][c];
+    selected = null;
+    draw();
+  };
+  body.querySelector('#checkSudoku').onclick = ()=>{
+    const dupCells = new Set();
+    function checkGroup(cells){
+      const seen = {};
+      cells.forEach(([r,c])=>{
+        const v = puzzle[r][c];
+        if(!v) return;
+        if(seen[v]) { dupCells.add(`${r},${c}`); dupCells.add(seen[v]); }
+        else seen[v] = `${r},${c}`;
+      });
+    }
+    for(let r=0;r<6;r++) checkGroup([0,1,2,3,4,5].map(c=>[r,c]));
+    for(let c=0;c<6;c++) checkGroup([0,1,2,3,4,5].map(r=>[r,c]));
+    for(let br=0;br<6;br+=2) for(let bc=0;bc<6;bc+=3){
+      const cells=[];
+      for(let r=br;r<br+2;r++) for(let c=bc;c<bc+3;c++) cells.push([r,c]);
+      checkGroup(cells);
+    }
+    const msg = document.getElementById('sudokuMsg');
+    const filled = puzzle.every(row=>row.every(v=>v));
+    if(dupCells.size===0 && filled){
+      msg.textContent = 'Balanced, just like a peaceful mind.';
+      msg.className = 'sudoku-msg good';
+    } else if(dupCells.size>0){
+      msg.textContent = 'Some duplicates found — try again.';
+      msg.className = 'sudoku-msg bad';
+      dupCells.forEach(key=>{
+        const [r,c] = key.split(',').map(Number);
+        const cellEl = grid.children[r*6+c];
+        cellEl.classList.remove('dup');
+        void cellEl.offsetWidth;
+        cellEl.classList.add('dup');
+      });
+    } else {
+      msg.textContent = 'Keep going — fill in every cell.';
+      msg.className = 'sudoku-msg bad';
+    }
+  };
+}
+
+function renderSort(body){
+  const cards = [...sortCards];
+  let cardIdx = 0;
+  function drawCard(){
+    const c = cards[cardIdx];
+    body.innerHTML = `
+      <div class="section-label">Peace Sort</div>
+      <h2 class="slide-title">Peaceful or not?</h2>
+      <div class="sort-counter">Card ${cardIdx+1} of ${cards.length}</div>
+      <div class="sort-card" id="sortCardText">${c.text}</div>
+      <div class="baskets">
+        <div class="basket" id="peacefulBasket">Peaceful</div>
+        <div class="basket" id="notPeacefulBasket">Not Peaceful</div>
+      </div>
+      <div class="sort-note" id="sortNote">${c.note || ''}</div>
+      <div class="sort-next-row" id="sortNextRow"></div>
+    `;
+    const peacefulBtn = body.querySelector('#peacefulBasket');
+    const notBtn = body.querySelector('#notPeacefulBasket');
+    function choose(guessPeaceful){
+      peacefulBtn.classList.add('disabled');
+      notBtn.classList.add('disabled');
+      const correct = guessPeaceful === c.peaceful;
+      const chosenBtn = guessPeaceful ? peacefulBtn : notBtn;
+      chosenBtn.classList.add(correct ? 'flash-good' : 'flash-bad');
+      if(c.note){
+        document.getElementById('sortNote').classList.add('show');
+      }
+      const nextRow = document.getElementById('sortNextRow');
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'btn-primary';
+      nextBtn.textContent = cardIdx === cards.length-1 ? 'Finish' : 'Next card';
+      nextBtn.onclick = ()=>{
+        if(cardIdx === cards.length-1){
+          idx++; render();
+        } else {
+          cardIdx++;
+          drawCard();
+        }
+      };
+      nextRow.appendChild(nextBtn);
+    }
+    peacefulBtn.onclick = ()=>choose(true);
+    notBtn.onclick = ()=>choose(false);
+  }
+  drawCard();
+}
+
+function renderClosing(body){
+  body.innerHTML = `
+    <div class="section-label">Closing</div>
+    <h2 class="slide-title">A Moment of Shanti</h2>
+    <div class="closing-verse">
+      Peace is not a place we arrive at,<br>
+      but a choice we make, breath by breath —<br>
+      in the pause before a word,<br>
+      in the calm beneath a storm,<br>
+      in the quiet strength to let go.
+    </div>
+    <p class="recap">Today we explored peace through <strong>Would You Rather</strong>, <strong>Word Unscramble</strong>, the <strong>Matching Game</strong>, <strong>Mini Peace Sudoku</strong>, and <strong>Peace Sort</strong>.</p>
+  `;
+  const row = document.createElement('div');
+  row.className = 'center-btn-row';
+  const restart = document.createElement('button');
+  restart.className = 'btn-primary';
+  restart.textContent = 'Start Over';
+  restart.onclick = ()=>{ idx = 0; render(); };
+  row.appendChild(restart);
+  body.appendChild(row);
+}
+
+render();
+</script>
+</body>
+</html>
