@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shanti — The Path of Peace</title>
+<title>Balvikas — Human Values Activities</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -64,10 +64,21 @@
   .subtitle{
     font-size:15px;
     color:var(--ink-soft);
-    margin:0 0 18px;
+    margin:0 0 10px;
   }
+  .back-home{
+    display:none;
+    background:none;
+    border:none;
+    color:var(--lavender-deep);
+    font-weight:700;
+    font-size:13.5px;
+    cursor:pointer;
+    padding:4px 0 10px;
+  }
+  .back-home:hover{text-decoration:underline;}
   .dots{
-    display:flex;
+    display:none;
     justify-content:center;
     gap:8px;
     margin-bottom:22px;
@@ -147,6 +158,49 @@
   }
   .btn-secondary:hover{border-color:var(--ink-soft);}
   .btn-secondary:disabled{opacity:.35;cursor:not-allowed;}
+  /* Hub */
+  .day-grid{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:16px;
+  }
+  .day-card{
+    border:2px solid var(--hair);
+    border-radius:14px;
+    padding:18px 20px;
+    cursor:pointer;
+    transition:border-color .15s ease, transform .1s ease;
+    background:var(--bg);
+  }
+  .day-card:hover{border-color:var(--lavender-deep);transform:translateY(-1px);}
+  .day-card-tag{
+    font-family:'Fraunces',serif;
+    font-size:11.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .day-card-title{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:2px;
+  }
+  .day-card-date{
+    font-size:12px;
+    color:var(--sage-deep);
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .day-card-desc{
+    font-size:13.5px;
+    margin:0;
+    color:var(--ink-soft);
+  }
   /* Game 1: Would You Rather */
   .wyr-options{
     display:flex;
@@ -188,7 +242,7 @@
   /* Game 2: Unscramble */
   .scramble{
     font-family:'Fraunces',serif;
-    font-size:44px;
+    font-size:40px;
     letter-spacing:.15em;
     color:var(--gold-deep);
     text-align:center;
@@ -304,7 +358,7 @@
   .sudoku-cell svg{width:32px;height:32px;}
   .sudoku-cell.locked svg{opacity:.45;}
   .palette{
-    display:flex;gap:10px;margin-top:6px;
+    display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center;
   }
   .palette-btn{
     width:50px;height:50px;
@@ -367,7 +421,7 @@
     font-weight:800;
     cursor:pointer;
     font-family:'Fraunces',serif;
-    font-size:16px;
+    font-size:15px;
     color:var(--ink-soft);
   }
   .basket:hover{border-color:var(--lavender-deep);color:var(--ink);}
@@ -401,7 +455,7 @@
     font-size:14px;
     margin-bottom:8px;
   }
-  .center-btn-row{display:flex;justify-content:center;margin-top:20px;}
+  .center-btn-row{display:flex;justify-content:center;margin-top:20px;gap:12px;}
   @media (max-width:560px){
     .wyr-options{flex-direction:column;}
     .match-grid{gap:8px;}
@@ -421,9 +475,10 @@
         <circle cx="23" cy="23" r="6" fill="#E0A85C"/>
       </svg>
     </div>
-    <div class="eyebrow">Balvikas · Human Value</div>
-    <h1 class="title">Shanti — The Path of Peace</h1>
-    <p class="subtitle">Five activities exploring peace, calm, and inner steadiness</p>
+    <div class="eyebrow" id="eyebrowEl">Balvikas</div>
+    <h1 class="title" id="titleEl">Activity Hub</h1>
+    <p class="subtitle" id="subtitleEl">Pick a day below to begin</p>
+    <button class="back-home" id="backHomeBtn">← All Days</button>
     <div class="dots" id="dots"></div>
   </header>
   <div class="card" id="card"></div>
@@ -439,84 +494,228 @@ const ICONS = {
   leaf: `<svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 38C6 22 16 8 38 8c2 22-12 32-30 30z" fill="#8FA998"/><path d="M10 36C16 24 24 16 36 10" stroke="#4E6B58" stroke-width="2" fill="none"/></svg>`
 };
 
+// ---------- Day 1: Shanti (Peace) ----------
+function buildShantiSlides(){
+  const slides = [];
+  slides.push({type:'intro',
+    heading:"What is Shanti?",
+    intro:"Peace is \"love in thought.\" It means staying calm and steady inside, no matter what is happening around you. Today we'll explore Shanti through five activities together.",
+    pills:["Calm","Concentration","Dignity","Discipline","Endurance","Focus","Happiness","Humility","Inner silence","Satisfaction","Self-acceptance","Self-confidence","Self-control","Understanding"]
+  });
+
+  const wyr = [
+    {q:"Would you rather...", a:"Sit in silence to calm your own mind", b:"Talk it out with someone you trust",
+      aText:"Working through a hard feeling on your own, in stillness, builds <span class='value-tag'>Inner Silence</span> — a quiet strength that doesn't need anyone else in the room.",
+      bText:"Opening up to someone you trust builds <span class='value-tag'>Understanding</span> — peace found through connection instead of solitude."},
+    {q:"Would you rather...", a:"Take your time and stay steady", b:"Push through quickly with full effort",
+      aText:"Staying steady, even when it's slow, is the practice of <span class='value-tag'>Endurance</span> — peace that comes from patience.",
+      bText:"Giving full effort in a focused push is the practice of <span class='value-tag'>Discipline</span> — peace that comes from commitment."},
+    {q:"Would you rather...", a:"Accept an outcome exactly as it is", b:"Keep working to make it better",
+      aText:"Accepting things as they are, without struggle, is <span class='value-tag'>Satisfaction</span> — a peaceful kind of letting go.",
+      bText:"Continuing to try, with steady belief in yourself, is <span class='value-tag'>Self-confidence</span> — peace that comes from trusting your own effort."},
+    {q:"Would you rather...", a:"Stay humble and let your work speak for itself", b:"Speak up confidently about what you did",
+      aText:"Letting your work speak quietly, without needing praise, is <span class='value-tag'>Humility</span>.",
+      bText:"Owning your effort and saying so clearly is <span class='value-tag'>Dignity</span> — standing tall in who you are."},
+    {q:"Would you rather...", a:"Focus deeply on one thing at a time", b:"Stay calm while juggling many things at once",
+      aText:"Giving your full attention to one thing is <span class='value-tag'>Concentration</span>.",
+      bText:"Staying unruffled while handling many things is <span class='value-tag'>Calm</span> — peace that holds steady under pressure."},
+    {q:"Would you rather...", a:"Pause and control your reaction", b:"Express your feelings honestly in the moment",
+      aText:"Pausing before reacting is <span class='value-tag'>Self-control</span> — choosing your response instead of reacting on impulse.",
+      bText:"Naming your feelings honestly as they happen is <span class='value-tag'>Self-acceptance</span> — peace that comes from not hiding what's true."}
+  ];
+  wyr.forEach(w=>slides.push({type:'wyr', ...w}));
+
+  const hints = {
+    CALM:"A peaceful, quiet state of mind.",
+    FOCUS:"Giving your full attention to one thing.",
+    HAPPY:"A feeling of joy and contentment.",
+    HUMBLE:"Not boastful or proud.",
+    SILENCE:"The absence of sound — stillness within.",
+    CONTROL:"Managing your reactions and emotions."
+  };
+  ["CALM","FOCUS","HAPPY","HUMBLE","SILENCE","CONTROL"].forEach(w=>slides.push({type:'scramble', word:w, hint:hints[w]}));
+
+  slides.push({type:'match', label:'Matching Game', title:'Match the action to the value', pairs:[
+    {action:"Taking 3 deep breaths before reacting", value:"Calm"},
+    {action:"Saying sorry first", value:"Humility"},
+    {action:"Finishing homework before playing", value:"Discipline"},
+    {action:"Sitting quietly during meditation", value:"Inner Silence"},
+    {action:"Listening without interrupting", value:"Understanding"},
+    {action:"Waiting your turn patiently", value:"Endurance"}
+  ]});
+
+  slides.push({type:'sudoku'});
+
+  slides.push({type:'sort', label:'Peace Sort', question:'Peaceful or not?', leftLabel:'Peaceful', rightLabel:'Not Peaceful', cards:[
+    {text:"Sharing your snack without being asked", good:true},
+    {text:"Yelling to get the last word in", good:false, note:"Raising your voice to 'win' an argument disturbs peace for everyone nearby, even if you feel right."},
+    {text:"Helping a friend pick up dropped books", good:true},
+    {text:"Rolling your eyes at someone's mistake", good:false, note:"A small gesture of mockery can still hurt — real peace includes kindness in small moments too."},
+    {text:"Taking a deep breath before responding", good:true},
+    {text:"Sitting quietly and listening to a friend", good:true},
+    {text:"Slamming a door when upset", good:false, note:"Letting frustration control your actions — even quietly destructive ones — is the opposite of inner calm."},
+    {text:"Saying 'let's figure this out together'", good:true}
+  ]});
+
+  slides.push({type:'closing',
+    heading:'A Moment of Shanti',
+    verse:["Peace is not a place we arrive at,","but a choice we make, breath by breath —","in the pause before a word,","in the calm beneath a storm,","in the quiet strength to let go."],
+    recap:"Today we explored peace through <strong>Would You Rather</strong>, <strong>Word Unscramble</strong>, the <strong>Matching Game</strong>, <strong>Values Sudoku</strong>, and <strong>Peace Sort</strong>."
+  });
+
+  return slides;
+}
+
+// ---------- Day 2: The Five Human Values ----------
+function buildFiveValuesSlides(){
+  const slides = [];
+  slides.push({type:'intro',
+    heading:"The Five Human Values",
+    intro:"Sathya Sai Baba taught that every human value grows from five roots: Truth (Sathya), Right Conduct (Dharma), Peace (Shanti), Love (Prema), and Non-violence (Ahimsa). Today's five activities each spotlight one of them.",
+    pills:["Truth (Sathya)","Right Conduct (Dharma)","Peace (Shanti)","Love (Prema)","Non-violence (Ahimsa)"]
+  });
+
+  const wyr = [
+    {q:"Would you rather...", a:"Tell a hard truth that might hurt someone's feelings", b:"Choose kind silence to protect their feelings",
+      aText:"Speaking a hard truth honestly, even when it stings, is <span class='value-tag'>Truth (Sathya)</span> — clarity over comfort.",
+      bText:"Choosing gentle silence to spare someone pain is <span class='value-tag'>Non-violence (Ahimsa)</span> — kindness over bluntness."},
+    {q:"Would you rather...", a:"Stand up and speak out against something unfair", b:"Stay calm and let the adults handle it",
+      aText:"Speaking up for what's right is <span class='value-tag'>Right Conduct (Dharma)</span> — courage in action.",
+      bText:"Staying calm and trusting the process is <span class='value-tag'>Peace (Shanti)</span> — steadiness instead of reacting."},
+    {q:"Would you rather...", a:"Forgive someone quickly and move on", b:"Ask questions until you understand the full truth",
+      aText:"Forgiving quickly and letting go is <span class='value-tag'>Love (Prema)</span> — compassion over grudges.",
+      bText:"Seeking the full picture before deciding is <span class='value-tag'>Truth (Sathya)</span> — understanding before judgment."},
+    {q:"Would you rather...", a:"Give up your seat for someone who needs it more", b:"Politely explain your own need and keep your seat",
+      aText:"Giving up something for someone else's comfort is <span class='value-tag'>Love (Prema)</span> — putting others first.",
+      bText:"Honestly naming your own need instead of pretending is <span class='value-tag'>Truth (Sathya)</span> — honesty about yourself too."},
+    {q:"Would you rather...", a:"Admit your mistake in front of everyone", b:"Quietly fix the mistake without announcing it",
+      aText:"Owning a mistake openly is <span class='value-tag'>Truth (Sathya)</span> — honesty even when it's uncomfortable.",
+      bText:"Quietly making it right is <span class='value-tag'>Right Conduct (Dharma)</span> — doing the right thing without needing credit."},
+    {q:"Would you rather...", a:"Comfort a crying friend with a hug", b:"Give them quiet space to calm down on their own",
+      aText:"Offering comfort is <span class='value-tag'>Love (Prema)</span> — warmth freely given.",
+      bText:"Respecting their need for space is <span class='value-tag'>Non-violence (Ahimsa)</span> — gentleness that doesn't push."}
+  ];
+  wyr.forEach(w=>slides.push({type:'wyr', ...w}));
+
+  const hints = {
+    TRUTH:"Being real and truthful in what you say.",
+    DUTY:"Doing what is right and responsible.",
+    KINDNESS:"Being caring and gentle with others.",
+    HONESTY:"Not lying, even when it's hard.",
+    RESPECT:"Treating others the way they deserve to be treated.",
+    HARMONY:"Living together in peace and balance."
+  };
+  ["TRUTH","DUTY","KINDNESS","HONESTY","RESPECT","HARMONY"].forEach(w=>slides.push({type:'scramble', word:w, hint:hints[w]}));
+
+  slides.push({type:'match', label:'Matching Game', title:'Match the action to its human value', pairs:[
+    {action:"Telling the truth even when it's hard", value:"Truth"},
+    {action:"Following the rules even when no one is watching", value:"Right Conduct"},
+    {action:"Staying calm during an argument", value:"Peace"},
+    {action:"Helping a stranger carry groceries", value:"Love"},
+    {action:"Choosing kind words instead of insults", value:"Non-violence"},
+    {action:"Sharing your lunch with a hungry friend", value:"Love"}
+  ]});
+
+  slides.push({type:'sudoku'});
+
+  slides.push({type:'sort', label:'Values Sort', question:'Does this reflect the Five Human Values?', leftLabel:'Living the Values', rightLabel:'Against the Values', cards:[
+    {text:"Sharing your snack without being asked", good:true},
+    {text:"Apologizing after making a mistake", good:true},
+    {text:"Telling a friend the truth gently", good:true},
+    {text:"Waiting your turn patiently", good:true},
+    {text:"Helping clean up after a group activity", good:true},
+    {text:"Making fun of someone's mistake", good:false, note:"Mocking someone, even in fun, breaks Non-violence and Love — it treats their feelings carelessly."},
+    {text:"Lying to avoid getting in trouble", good:false, note:"Lying protects yourself for a moment but breaks Truth — the value everything else is built on."},
+    {text:"Pushing to the front of the line", good:false, note:"Putting yourself first at others' expense breaks Right Conduct — fairness matters even in small moments."}
+  ]});
+
+  slides.push({type:'closing',
+    heading:'One Heart, Five Values',
+    verse:["Five values, one heart —","truth in what we say,","right conduct in what we do,","peace in how we feel,","love in how we give,","and non-violence in how we treat every living thing."],
+    recap:"Today we explored the Five Human Values through <strong>Would You Rather</strong>, <strong>Word Unscramble</strong>, the <strong>Matching Game</strong>, <strong>Values Sudoku</strong>, and <strong>Values Sort</strong>."
+  });
+
+  return slides;
+}
+
+const DAYS = [
+  {
+    id:'shanti',
+    tag:'Peace · Shanti',
+    title:'Shanti — The Path of Peace',
+    eyebrow:'Balvikas · Human Value',
+    subtitle:'Five activities exploring peace, calm, and inner steadiness',
+    dateLabel:'Session 1',
+    build: buildShantiSlides
+  },
+  {
+    id:'five-values',
+    tag:'Truth · Right Conduct · Peace · Love · Non-violence',
+    title:'The Five Human Values',
+    eyebrow:'Balvikas · Human Values',
+    subtitle:'One activity for each of the Five Human Values',
+    dateLabel:'Session 2',
+    build: buildFiveValuesSlides
+  }
+];
+
+let currentDay = null;
 let idx = 0;
-const slides = [];
-slides.push({type:'intro'});
-const wyr = [
-  {q:"Would you rather...", a:"Sit in silence to calm your own mind", b:"Talk it out with someone you trust",
-    aText:"Working through a hard feeling on your own, in stillness, builds <span class='value-tag'>Inner Silence</span> — a quiet strength that doesn't need anyone else in the room.",
-    bText:"Opening up to someone you trust builds <span class='value-tag'>Understanding</span> — peace found through connection instead of solitude."},
-  {q:"Would you rather...", a:"Take your time and stay steady", b:"Push through quickly with full effort",
-    aText:"Staying steady, even when it's slow, is the practice of <span class='value-tag'>Endurance</span> — peace that comes from patience.",
-    bText:"Giving full effort in a focused push is the practice of <span class='value-tag'>Discipline</span> — peace that comes from commitment."},
-  {q:"Would you rather...", a:"Accept an outcome exactly as it is", b:"Keep working to make it better",
-    aText:"Accepting things as they are, without struggle, is <span class='value-tag'>Satisfaction</span> — a peaceful kind of letting go.",
-    bText:"Continuing to try, with steady belief in yourself, is <span class='value-tag'>Self-confidence</span> — peace that comes from trusting your own effort."},
-  {q:"Would you rather...", a:"Stay humble and let your work speak for itself", b:"Speak up confidently about what you did",
-    aText:"Letting your work speak quietly, without needing praise, is <span class='value-tag'>Humility</span>.",
-    bText:"Owning your effort and saying so clearly is <span class='value-tag'>Dignity</span> — standing tall in who you are."},
-  {q:"Would you rather...", a:"Focus deeply on one thing at a time", b:"Stay calm while juggling many things at once",
-    aText:"Giving your full attention to one thing is <span class='value-tag'>Concentration</span>.",
-    bText:"Staying unruffled while handling many things is <span class='value-tag'>Calm</span> — peace that holds steady under pressure."},
-  {q:"Would you rather...", a:"Pause and control your reaction", b:"Express your feelings honestly in the moment",
-    aText:"Pausing before reacting is <span class='value-tag'>Self-control</span> — choosing your response instead of reacting on impulse.",
-    bText:"Naming your feelings honestly as they happen is <span class='value-tag'>Self-acceptance</span> — peace that comes from not hiding what's true."}
-];
-wyr.forEach(w=>slides.push({type:'wyr', ...w}));
+let slides = [];
 
-const scrambleWords = ["CALM","FOCUS","HAPPY","HUMBLE","SILENCE","CONTROL"];
-const hints = {
-  CALM:"A peaceful, quiet state of mind.",
-  FOCUS:"Giving your full attention to one thing.",
-  HAPPY:"A feeling of joy and contentment.",
-  HUMBLE:"Not boastful or proud.",
-  SILENCE:"The absence of sound — stillness within.",
-  CONTROL:"Managing your reactions and emotions."
+function updateHeader(){
+  const eyebrow = document.getElementById('eyebrowEl');
+  const title = document.getElementById('titleEl');
+  const subtitle = document.getElementById('subtitleEl');
+  const backBtn = document.getElementById('backHomeBtn');
+  const dotsEl = document.getElementById('dots');
+  if(currentDay){
+    eyebrow.textContent = currentDay.eyebrow;
+    title.textContent = currentDay.title;
+    subtitle.textContent = currentDay.subtitle;
+    backBtn.style.display = 'inline-block';
+    dotsEl.style.display = 'flex';
+  } else {
+    eyebrow.textContent = 'Balvikas';
+    title.textContent = 'Activity Hub';
+    subtitle.textContent = 'Pick a day below to begin';
+    backBtn.style.display = 'none';
+    dotsEl.style.display = 'none';
+  }
+}
+document.getElementById('backHomeBtn').onclick = ()=>{
+  currentDay = null;
+  idx = 0;
+  slides = [];
+  render();
 };
-scrambleWords.forEach(w=>slides.push({type:'scramble', word:w}));
-
-const matchPairs = [
-  {action:"Taking 3 deep breaths before reacting", value:"Calm"},
-  {action:"Saying sorry first", value:"Humility"},
-  {action:"Finishing homework before playing", value:"Discipline"},
-  {action:"Sitting quietly during meditation", value:"Inner Silence"},
-  {action:"Listening without interrupting", value:"Understanding"},
-  {action:"Waiting your turn patiently", value:"Endurance"}
-];
-slides.push({type:'match'});
-
-slides.push({type:'sudoku'});
-
-const sortCards = [
-  {text:"Sharing your snack without being asked", peaceful:true},
-  {text:"Yelling to get the last word in", peaceful:false, note:"Raising your voice to 'win' an argument disturbs peace for everyone nearby, even if you feel right."},
-  {text:"Helping a friend pick up dropped books", peaceful:true},
-  {text:"Rolling your eyes at someone's mistake", peaceful:false, note:"A small gesture of mockery can still hurt — real peace includes kindness in small moments too."},
-  {text:"Taking a deep breath before responding", peaceful:true},
-  {text:"Sitting quietly and listening to a friend", peaceful:true},
-  {text:"Slamming a door when upset", peaceful:false, note:"Letting frustration control your actions — even quietly destructive ones — is the opposite of inner calm."},
-  {text:"Saying 'let's figure this out together'", peaceful:true}
-];
-slides.push({type:'sort'});
-
-slides.push({type:'closing'});
 
 function render(){
+  updateHeader();
   renderDots();
   const card = document.getElementById('card');
   card.innerHTML = '';
+
+  if(!currentDay){
+    const body = document.createElement('div');
+    body.className = 'card-body';
+    card.appendChild(body);
+    renderHub(body);
+    return;
+  }
+
   const s = slides[idx];
   const body = document.createElement('div');
   body.className = 'card-body';
   card.appendChild(body);
 
-  if(s.type==='intro') renderIntro(body);
+  if(s.type==='intro') renderIntro(body, s);
   else if(s.type==='wyr') renderWyr(body, s);
   else if(s.type==='scramble') renderScramble(body, s);
-  else if(s.type==='match') renderMatch(body);
+  else if(s.type==='match') renderMatch(body, s);
   else if(s.type==='sudoku') renderSudoku(body);
-  else if(s.type==='sort') renderSort(body);
-  else if(s.type==='closing') renderClosing(body);
+  else if(s.type==='sort') renderSort(body, s);
+  else if(s.type==='closing') renderClosing(body, s);
 
   if(s.type!=='intro' && s.type!=='closing'){
     const nav = document.createElement('div');
@@ -538,6 +737,7 @@ function render(){
 function renderDots(){
   const dots = document.getElementById('dots');
   dots.innerHTML = '';
+  if(!currentDay) return;
   slides.forEach((s,i)=>{
     const d = document.createElement('div');
     d.className = 'dot' + (i===idx?' active':(i<idx?' done':''));
@@ -545,13 +745,40 @@ function renderDots(){
   });
 }
 
-function renderIntro(body){
+function renderHub(body){
+  body.innerHTML = `
+    <div class="section-label">Activity Days</div>
+    <h2 class="slide-title">Select a session</h2>
+    <p>Click a day below to open its five activities. Each session runs on its own — pick it up any time.</p>
+    <div class="day-grid" id="dayGrid"></div>
+  `;
+  const grid = body.querySelector('#dayGrid');
+  DAYS.forEach(day=>{
+    const el = document.createElement('div');
+    el.className = 'day-card';
+    el.innerHTML = `
+      <div class="day-card-tag">${day.tag}</div>
+      <div class="day-card-title">${day.title}</div>
+      <div class="day-card-date">${day.dateLabel}</div>
+      <p class="day-card-desc">${day.subtitle}</p>
+    `;
+    el.onclick = ()=>{
+      currentDay = day;
+      slides = day.build();
+      idx = 0;
+      render();
+    };
+    grid.appendChild(el);
+  });
+}
+
+function renderIntro(body, s){
   body.innerHTML = `
     <div class="section-label">Welcome</div>
-    <h2 class="slide-title">What is Shanti?</h2>
-    <p>Peace is "love in thought." It means staying calm and steady inside, no matter what is happening around you. Today we'll explore Shanti through five activities together.</p>
+    <h2 class="slide-title">${s.heading}</h2>
+    <p>${s.intro}</p>
     <div class="pills">
-      ${["Calm","Concentration","Dignity","Discipline","Endurance","Focus","Happiness","Humility","Inner silence","Satisfaction","Self-acceptance","Self-confidence","Self-control","Understanding"].map(p=>`<span class="pill">${p}</span>`).join('')}
+      ${s.pills.map(p=>`<span class="pill">${p}</span>`).join('')}
     </div>
   `;
   const row = document.createElement('div');
@@ -604,7 +831,7 @@ function renderScramble(body, s){
     <div class="section-label">Word Unscramble</div>
     <h2 class="slide-title">Unscramble the word</h2>
     <div class="scramble">${scrambled.split('').join(' ')}</div>
-    <div class="hint">Hint: ${hints[s.word]}</div>
+    <div class="hint">Hint: ${s.hint}</div>
     <div class="guess-row">
       <input type="text" id="guessInput" maxlength="12" autocomplete="off" placeholder="Type your answer">
       <button class="btn-primary" id="checkBtn">Check</button>
@@ -627,7 +854,8 @@ function renderScramble(body, s){
   input.addEventListener('keydown', e=>{ if(e.key==='Enter') check(); });
 }
 
-function renderMatch(body){
+function renderMatch(body, s){
+  const matchPairs = s.pairs;
   const actions = matchPairs.map((p,i)=>({...p, id:i}));
   const values = [...matchPairs].map((p,i)=>({value:p.value, id:i}));
   for(let i=values.length-1;i>0;i--){
@@ -635,13 +863,13 @@ function renderMatch(body){
     [values[i],values[j]]=[values[j],values[i]];
   }
   body.innerHTML = `
-    <div class="section-label">Matching Game</div>
-    <h2 class="slide-title">Match the action to the value</h2>
+    <div class="section-label">${s.label}</div>
+    <h2 class="slide-title">${s.title}</h2>
     <div class="match-grid">
       <div class="match-col" id="actionsCol"></div>
       <div class="match-col" id="valuesCol"></div>
     </div>
-    <div class="match-counter" id="matchCounter">0 of 6 matched</div>
+    <div class="match-counter" id="matchCounter">0 of ${matchPairs.length} matched</div>
   `;
   const actionsCol = body.querySelector('#actionsCol');
   const valuesCol = body.querySelector('#valuesCol');
@@ -671,7 +899,7 @@ function renderMatch(body){
         pickedAction.classList.add('correct');
         pickedValue.classList.add('correct');
         matchedCount++;
-        document.getElementById('matchCounter').textContent = `${matchedCount} of 6 matched`;
+        document.getElementById('matchCounter').textContent = `${matchedCount} of ${matchPairs.length} matched`;
       } else {
         pickedAction.classList.add('shake');
         pickedValue.classList.add('shake');
@@ -732,7 +960,7 @@ function renderSudoku(body){
     }
   }
   body.innerHTML = `
-    <div class="section-label">Mini Peace Sudoku</div>
+    <div class="section-label">Values Sudoku</div>
     <h2 class="slide-title">Fill the 6×6 grid — no repeats in a row, column, or 2×3 box</h2>
     <div class="sudoku-wrap">
       <div class="sudoku-grid" id="sudokuGrid"></div>
@@ -822,7 +1050,7 @@ function renderSudoku(body){
     const msg = document.getElementById('sudokuMsg');
     const filled = puzzle.every(row=>row.every(v=>v));
     if(dupCells.size===0 && filled){
-      msg.textContent = 'Balanced, just like a peaceful mind.';
+      msg.textContent = 'Balanced — just like a steady mind.';
       msg.className = 'sudoku-msg good';
     } else if(dupCells.size>0){
       msg.textContent = 'Some duplicates found — try again.';
@@ -841,30 +1069,30 @@ function renderSudoku(body){
   };
 }
 
-function renderSort(body){
-  const cards = [...sortCards];
+function renderSort(body, s){
+  const cards = [...s.cards];
   let cardIdx = 0;
   function drawCard(){
     const c = cards[cardIdx];
     body.innerHTML = `
-      <div class="section-label">Peace Sort</div>
-      <h2 class="slide-title">Peaceful or not?</h2>
+      <div class="section-label">${s.label}</div>
+      <h2 class="slide-title">${s.question}</h2>
       <div class="sort-counter">Card ${cardIdx+1} of ${cards.length}</div>
       <div class="sort-card" id="sortCardText">${c.text}</div>
       <div class="baskets">
-        <div class="basket" id="peacefulBasket">Peaceful</div>
-        <div class="basket" id="notPeacefulBasket">Not Peaceful</div>
+        <div class="basket" id="goodBasket">${s.leftLabel}</div>
+        <div class="basket" id="badBasket">${s.rightLabel}</div>
       </div>
       <div class="sort-note" id="sortNote">${c.note || ''}</div>
       <div class="sort-next-row" id="sortNextRow"></div>
     `;
-    const peacefulBtn = body.querySelector('#peacefulBasket');
-    const notBtn = body.querySelector('#notPeacefulBasket');
-    function choose(guessPeaceful){
-      peacefulBtn.classList.add('disabled');
-      notBtn.classList.add('disabled');
-      const correct = guessPeaceful === c.peaceful;
-      const chosenBtn = guessPeaceful ? peacefulBtn : notBtn;
+    const goodBtn = body.querySelector('#goodBasket');
+    const badBtn = body.querySelector('#badBasket');
+    function choose(guessGood){
+      goodBtn.classList.add('disabled');
+      badBtn.classList.add('disabled');
+      const correct = guessGood === c.good;
+      const chosenBtn = guessGood ? goodBtn : badBtn;
       chosenBtn.classList.add(correct ? 'flash-good' : 'flash-bad');
       if(c.note){
         document.getElementById('sortNote').classList.add('show');
@@ -883,32 +1111,33 @@ function renderSort(body){
       };
       nextRow.appendChild(nextBtn);
     }
-    peacefulBtn.onclick = ()=>choose(true);
-    notBtn.onclick = ()=>choose(false);
+    goodBtn.onclick = ()=>choose(true);
+    badBtn.onclick = ()=>choose(false);
   }
   drawCard();
 }
 
-function renderClosing(body){
+function renderClosing(body, s){
   body.innerHTML = `
     <div class="section-label">Closing</div>
-    <h2 class="slide-title">A Moment of Shanti</h2>
+    <h2 class="slide-title">${s.heading}</h2>
     <div class="closing-verse">
-      Peace is not a place we arrive at,<br>
-      but a choice we make, breath by breath —<br>
-      in the pause before a word,<br>
-      in the calm beneath a storm,<br>
-      in the quiet strength to let go.
+      ${s.verse.join('<br>')}
     </div>
-    <p class="recap">Today we explored peace through <strong>Would You Rather</strong>, <strong>Word Unscramble</strong>, the <strong>Matching Game</strong>, <strong>Mini Peace Sudoku</strong>, and <strong>Peace Sort</strong>.</p>
+    <p class="recap">${s.recap}</p>
   `;
   const row = document.createElement('div');
   row.className = 'center-btn-row';
   const restart = document.createElement('button');
   restart.className = 'btn-primary';
-  restart.textContent = 'Start Over';
+  restart.textContent = 'Replay This Session';
   restart.onclick = ()=>{ idx = 0; render(); };
+  const home = document.createElement('button');
+  home.className = 'btn-secondary';
+  home.textContent = 'All Days';
+  home.onclick = ()=>{ currentDay = null; idx = 0; slides = []; render(); };
   row.appendChild(restart);
+  row.appendChild(home);
   body.appendChild(row);
 }
 
